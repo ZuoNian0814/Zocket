@@ -25,9 +25,9 @@ script_dir = get_root_path()
 base64 = Base64()
 program_manager = FileAssociationManager("Zcret")
 
-def get_config():
-    if os.path.isfile("config.json"):
-        with open("config.json", mode="r", encoding="utf-8") as f:
+def get_config(path_name="config.json"):
+    if os.path.isfile(path_name):
+        with open(path_name, mode="r", encoding="utf-8") as f:
             encryption_config = json.loads(f.read())
     else:
         encryption_config = {
@@ -38,12 +38,12 @@ def get_config():
             "BlockSize": 1024**2*10,
             "PublicKey": "public_0.bin.zorn"
         }
-        with open("config.json", mode="w", encoding="utf-8") as f:
+        with open(path_name, mode="w", encoding="utf-8") as f:
             f.write(json.dumps(encryption_config, indent=4, ensure_ascii=False))
     return encryption_config
-def save_config():
+def save_config(path_name="config.json"):
     global encryption_config
-    with open("config.json", mode="w", encoding="utf-8") as f:
+    with open(path_name, mode="w", encoding="utf-8") as f:
         f.write(json.dumps(encryption_config, indent=4, ensure_ascii=False))
 def clean_folder(root_dir: str, remove_subdirs: bool = False):
     if not os.path.isdir(root_dir):
@@ -58,9 +58,9 @@ def clean_folder(root_dir: str, remove_subdirs: bool = False):
                 sub_dir = os.path.join(dirpath, name)
                 os.rmdir(sub_dir)
     os.rmdir(root_dir)
-def get_registration_config():
-    if os.path.isfile("registration_config.json"):
-        with open("registration_config.json", mode="r", encoding="utf-8") as f:
+def get_registration_config(path_name="registration_config.json"):
+    if os.path.isfile(path_name):
+        with open(path_name, mode="r", encoding="utf-8") as f:
             registration_config = json.loads(f.read())
     else:
         registration_config = {
@@ -77,12 +77,12 @@ def get_registration_config():
                 "icon": f"{script_dir}\\icons\\zornf.ico"
             }
         }
-        with open("registration_config.json", mode="w", encoding="utf-8") as f:
+        with open(path_name, mode="w", encoding="utf-8") as f:
             f.write(json.dumps(registration_config, indent=4, ensure_ascii=False))
     return registration_config
-def get_Instructions_config():
-    if os.path.isfile("instructions_config.json"):
-        with open("instructions_config.json", mode="r", encoding="utf-8") as f:
+def get_Instructions_config(path_name="zocket_instructions_config.json"):
+    if os.path.isfile(path_name):
+        with open(path_name, mode="r", encoding="utf-8") as f:
             Instructions_config = json.loads(f.read())
     else:
         Instructions_config = [
@@ -117,7 +117,7 @@ def get_Instructions_config():
             ["若因私钥泄露导致需要重新生成密钥对，请确保本地旧加密文件同步更新或对旧私钥备份，否则可能导致文件无法修复.\n",
              "Emphasize"],
         ]
-        with open("instructions_config.json", mode="w", encoding="utf-8") as f:
+        with open(path_name, mode="w", encoding="utf-8") as f:
             f.write(json.dumps(Instructions_config, indent=4, ensure_ascii=False))
     return Instructions_config
 

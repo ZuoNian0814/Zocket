@@ -777,7 +777,7 @@ class Win:
                 return
             self.win.add_page(page_name)
             page = self.win.screen_frames[page_name]
-            ClientPage(self, page_name, page, self.Internal_IP, config)
+            ClientPage(self, page_name, page, config["ip"], config)
             self.win.to_page(page_name)
 
         page = self.win.screen_frames["Home"]
